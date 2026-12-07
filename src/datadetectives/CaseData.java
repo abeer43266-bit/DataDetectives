@@ -1,14 +1,17 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package datadetectives;
 
-/**
- *
- * @author abeer
- */
 public class CaseData {
+
+    public Suspect[] suspects;
+    public String[] msgs;
+    public String[] badges;
+
+    public int shift;
+    public int width;
     
+    public int crimeRoom;
+    public int crimeSlot;
+    public int exitRoom;
+    public int rangeLow;
+    public int rangeHigh;
 }
