@@ -1,7 +1,6 @@
 package datadetectives;
 
 public class Suspect {
-
     public int id;
     public String name;
     public int badge;
