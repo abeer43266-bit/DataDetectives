@@ -1,21 +1,27 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package datadetectives;
 
-/**
- *
- * @author abeer
- */
+import datadetectives.mission1.CaseParser;
+import datadetectives.mission4.SafeCrackingProcessor;
+import java.util.Scanner;
+
 public class DataDetectives {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter the case file path: ");
+        String filePath = input.nextLine().trim();
+
+        try {
+            CaseData data = new CaseParser().parseFile(filePath);
+
+            int clue4 = new SafeCrackingProcessor()
+                    .processLocks(data.locks);
+
+            System.out.println("CLUE 4 = " + clue4);
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
-    
 }
