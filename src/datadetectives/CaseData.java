@@ -21,4 +21,6 @@ public class CaseData {
     public int maxSteps = 4;
     public int[][] cctv;
     public int[][] mapEdges;
+    public int gateCapacity;
+    public String[] gateEvents = new String [0];
 }
