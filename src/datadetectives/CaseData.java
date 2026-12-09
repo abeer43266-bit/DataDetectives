@@ -14,4 +14,11 @@ public class CaseData {
     public int exitRoom;
     public int rangeLow;
     public int rangeHigh;
+    public String[] locks;
+    public int cctvSlots;
+    public int cctvRooms;
+    public int mapRoomCount;
+    public int maxSteps = 4;
+    public int[][] cctv;
+    public int[][] mapEdges;
 }

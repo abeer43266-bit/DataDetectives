@@ -28,6 +28,14 @@ public class CaseParser {
         data.suspects = new Suspect[0];
         data.msgs = new String[0];
         data.badges = new String[0];
+        data.locks = new String[0];
+        data.cctv = new int[0][0];
+        data.mapEdges = new int[0][2];
+        data.maxSteps = 4;
+
+       boolean cctvHeaderRead = false;
+       int cctvRow = 0;
+       boolean mapHeaderRead = false;
 
         data.shift = 8;
         data.width = 14;
@@ -110,9 +118,51 @@ public class CaseParser {
 
                 temp[temp.length - 1] = line;
                 data.badges = temp;
-            }
+                 } else if (section.equals("[CCTV]")) {
+    String[] parts = line.trim().split("\\s+");
+
+    if (!cctvHeaderRead) {
+        data.cctvSlots = Integer.parseInt(parts[0]);
+        data.cctvRooms = Integer.parseInt(parts[1]);
+        data.cctv = new int[data.cctvSlots][data.cctvRooms];
+        cctvHeaderRead = true;
+    } else {
+        for (int c = 0; c < data.cctvRooms; c++) {
+            data.cctv[cctvRow][c] = Integer.parseInt(parts[c]);
+        }
+        cctvRow++;
+    }
+
+} else if (section.equals("[MAP]")) {
+    if (!mapHeaderRead) {
+        data.mapRoomCount = Integer.parseInt(line);
+        mapHeaderRead = true;
+    } else {
+        String[] parts = line.trim().split("\\s+");
+        int[][] temp = new int[data.mapEdges.length + 1][2];
+
+        for (int edgeIndex = 0; edgeIndex < data.mapEdges.length; edgeIndex++) {
+            temp[edgeIndex][0] = data.mapEdges[edgeIndex][0];
+            temp[edgeIndex][1] = data.mapEdges[edgeIndex][1];
         }
 
+    temp[temp.length - 1][0] = Integer.parseInt(parts[0]);
+    temp[temp.length - 1][1] = Integer.parseInt(parts[1]);
+        data.mapEdges = temp;
+    }
+
+} else if (section.equals("[LOCKS]")) { 
+            String[] temp = new String[data.locks.length + 1];
+
+            for (int j = 0; j < data.locks.length; j++) {
+                temp[j] = data.locks[j];
+            }
+
+            temp[temp.length - 1] = line;
+            data.locks = temp;
+         
+        }
+}
         return data;
     }
 }
