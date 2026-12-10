@@ -172,24 +172,6 @@ public class CaseParser {
 
     temp[temp.length - 1] = line;
     data.gateEvents = temp;
-
-}
-    else if (section.equals("[STATEMENTS]")) {
-
-      String[] temp = new String[data.statements.length + 1];
-
-      for (int j = 0; j < data.statements.length; j++) {
-           temp[j] = data.statements[j];
-    }
-
-    temp[temp.length - 1] = line;
-    data.statements = temp;
-}
-}
-
-return data;
-    }
-}
 }
 }
 
