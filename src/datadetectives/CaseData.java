@@ -1,7 +1,7 @@
 package datadetectives;
 
 public class CaseData {
-    public String[] statements = new String[0];
+
     public Suspect[] suspects;
     public String[] msgs;
     public String[] badges;
