@@ -1,32 +1,31 @@
-
 package datadetectives.mission3;
 
 public class Statement {
-   
-    private int id;
-    private String text;
 
-    public Statement(int id, String text) {
+    private int slot;
+    private int id;
+    private int room;
+
+    public Statement(int slot, int id, int room) {
+        this.slot = slot;
         this.id = id;
-        this.text = text;
+        this.room = room;
+    }
+
+    public int getSlot() {
+        return slot;
     }
 
     public int getId() {
         return id;
     }
 
-    public String getText() {
-        return text;
-    }
-
-    public void setText(String text) {
-        this.text = text;
+    public int getRoom() {
+        return room;
     }
 
     @Override
     public String toString() {
-        return "Statement ID: " + id + ", Text: " + text;
+        return "Slot: " + slot + ", ID: " + id + ", Room: " + room;
     }
 }
-
-    
