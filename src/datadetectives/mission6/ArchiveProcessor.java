@@ -48,6 +48,7 @@ public class ArchiveProcessor {
                 return true;
             }
         }
+        
 
         return false;
     }
@@ -69,10 +70,14 @@ public class ArchiveProcessor {
                 tree.delete(id);
             }
         }
+        System.out.print("Final archive inorder: ");
+        tree.inorder();
     }
 
     public int getClue6(int low, int high) {
-        return tree.rangeCount(low, high);
+        int count = tree.rangeCount(low, high);
+        System.out.println("rangeCount(" + low + ", " + high + ") = " + count);
+        return count;
     }
 
     public BST getTree() {
